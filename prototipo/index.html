@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Proposta de inteligência patrimonial e catálogo de fontes para o Andrade & Coelho.">
+  <title>Inteligência Patrimonial | Andrade &amp; Coelho</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="catalogo.js" defer></script>
+  <script src="custos.js" defer></script>
+  <script src="modelo.js" defer></script>
+  <script src="pagina.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#avaliacao">Ir para o catálogo</a>
+  <header class="topo">
+    <div class="limite topo-interno">
+      <img class="marca" src="andrade-coelho.png" width="366" height="218" alt="Andrade &amp; Coelho Advogados Associados">
+      <nav aria-label="Seções da proposta">
+        <a href="#proposta">Proposta</a>
+        <a href="#criterio">Critério</a>
+        <a href="#avaliacao">Fontes</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="abertura" id="proposta" aria-labelledby="titulo">
+      <div class="limite abertura-interna">
+        <div>
+          <p class="contexto">Proposta para o Andrade &amp; Coelho</p>
+          <h1 id="titulo">Inteligência<br>patrimonial</h1>
+          <p class="introducao">IA para localizar bens, direitos, créditos e atos relevantes à recuperação de crédito. Classifique, em nome do escritório, as fontes que devem entrar primeiro.</p>
+          <a class="botao botao-claro" href="#criterio">Começar avaliação <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="fluxo">
+          <h2>Da pesquisa ao dossiê</h2>
+          <ol>
+            <li><span>01</span><div><strong>Localizar</strong><p>Identificar bens, vínculos e atos em fontes autorizadas.</p></div></li>
+            <li><span>02</span><div><strong>Relacionar</strong><p>Organizar achados por data e distinguir indícios de evidências documentais.</p></div></li>
+            <li><span>03</span><div><strong>Revisar</strong><p>Entregar ao advogado um dossiê com referências e diligências pendentes.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="limite criterio" id="criterio" aria-labelledby="titulo-criterio">
+      <div class="titulo-secao"><h2 id="titulo-criterio">Como classificar as fontes</h2><p>Qual é a prioridade desta fonte para a sua rotina de recuperação de crédito?</p></div>
+      <dl class="escala">
+        <div><dt><span aria-hidden="true">★★★</span> Essencial</dt><dd>Deve estar contemplada na primeira versão.</dd></div>
+        <div><dt><span aria-hidden="true">★★☆</span> Útil em uma próxima etapa</dt><dd>Agrega valor e pode entrar depois.</dd></div>
+        <div><dt><span aria-hidden="true">★☆☆</span> Baixa prioridade</dt><dd>Tem pouca utilidade para a sua prática.</dd></div>
+        <div><dt><span aria-hidden="true">—</span> Não consigo avaliar</dt><dd>Para fontes que você ainda não conhece bem. Conta sem nota.</dd></div>
+      </dl>
+    </section>
+
+    <section class="limite avaliacao" id="avaliacao" aria-labelledby="titulo-avaliacao">
+      <div class="titulo-secao titulo-flex">
+        <div><h2 id="titulo-avaliacao">Catálogo de fontes</h2><p id="progresso"></p><p>Veja o acesso e o custo de cada fonte antes de escolher a prioridade.</p></div>
+        <button class="botao secundario" type="button" id="abrir-sugestao"><span aria-hidden="true">+</span> Adicionar fonte</button>
+      </div>
+      <div class="filtros">
+        <label>Buscar fonte<input type="search" id="busca" placeholder="Ex.: JUCESP, imóveis ou TJSP"></label>
+        <label>Categoria<select id="filtro-categoria"><option value="">Todas as categorias</option></select></label>
+        <label>Classificação<select id="filtro-nota">
+          <option value="">Todas</option><option value="pendente">Sem avaliação</option>
+          <option value="3">3 estrelas · Essencial</option><option value="2">2 estrelas · Próxima etapa</option>
+          <option value="1">1 estrela · Baixa prioridade</option><option value="0">Não consigo avaliar</option>
+        </select></label>
+      </div>
+      <p id="sem-resultados" class="vazio" hidden>Nenhuma fonte encontrada. Ajuste a busca ou os filtros.</p>
+      <div id="lista"></div>
+    </section>
+
+    <section class="limite devolutiva" id="respostas" aria-labelledby="titulo-respostas">
+      <h2 id="titulo-respostas">Avaliação do escritório</h2>
+      <div class="resumo" id="resumo"></div>
+      <label class="comentario-geral">Comentário geral <span class="opcional">(opcional)</span><textarea id="comentario-geral" rows="3" maxlength="1500" placeholder="Descreva necessidades ou lacunas sem identificar pessoas ou processos."></textarea></label>
+      <div class="rodape-avaliacao">
+        <p id="armazenamento">Seu rascunho é salvo neste navegador.</p>
+        <button class="botao" type="button" id="exportar">Baixar avaliação</button>
+      </div>
+    </section>
+  </main>
+  <footer><div class="limite">Proposta de inteligência patrimonial para Andrade &amp; Coelho Advogados Associados</div></footer>
+
+  <dialog id="sugestao" aria-labelledby="titulo-sugestao">
+    <form id="form-sugestao">
+      <div class="titulo-flex"><h2 id="titulo-sugestao">Adicionar fonte</h2><button class="fechar" type="button" aria-label="Fechar" id="fechar-sugestao">×</button></div>
+      <p>Use a mesma escala do catálogo. Inclua apenas informações sobre a fonte.</p>
+      <label>Nome da fonte<input name="nome" maxlength="150" autofocus required></label>
+      <label>Categoria<select name="categoria" id="categoria-sugestao" required><option value="">Selecione uma categoria</option></select></label>
+      <label>Prioridade<select required name="nota"><option value="">Selecione de 1 a 3 estrelas</option><option value="3">★★★ Essencial</option><option value="2">★★☆ Útil em uma próxima etapa</option><option value="1">★☆☆ Baixa prioridade</option></select></label>
+      <label>Link <span class="opcional">(opcional)</span><input type="url" name="link" placeholder="https://" maxlength="500"></label>
+      <label>O que a fonte pode revelar? <span class="opcional">(opcional)</span><textarea name="descricao" rows="2" maxlength="500"></textarea></label>
+      <label>Comentário <span class="opcional">(opcional)</span><textarea name="comentario" rows="2" maxlength="800"></textarea></label>
+      <p id="erro-sugestao" class="erro" role="alert" hidden></p>
+      <button type="submit" class="botao">Adicionar à lista</button>
+    </form>
+  </dialog>
+  <p id="status" class="sr-only" role="status"></p>
+</body>
+</html>
